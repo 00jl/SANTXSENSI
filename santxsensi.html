@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>SANTX SENSI – AIM PRECISION</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body, html{
+    margin:0;padding:0;width:100%;height:100%;font-family:Arial;
+    background:#200000;
+    overflow:hidden;color:#fff;
+    display:flex;justify-content:center;align-items:center;
+}
+.section{
+    display:none;width:100%;text-align:center;position:absolute;top:0;left:0;
+}
+.active{display:block;}
+h1{
+    color:red;
+    text-shadow:0 0 20px red,0 0 40px #ff5555;
+    margin:10px 0;
+}
+.emoji-logo{
+    font-size:60px;
+    margin-bottom:10px;
+    animation:pulse 1.5s infinite;
+    text-shadow:0 0 25px #ff0000,0 0 40px #800000;
+}
+.emoji-aim{
+    font-size:30px;
+    margin-left:10px;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+.input{
+    padding:20px;
+    width:85%;
+    max-width:300px;
+    border-radius:12px;
+    border:none;
+    font-size:18px;
+    margin-bottom:20px;
+}
+.btn{
+    width:90%;max-width:320px;padding:16px;margin:12px auto;font-size:18px;font-weight:bold;
+    background:linear-gradient(45deg,#ff0000,#800000);
+    border:none;border-radius:14px;color:#fff;
+    cursor:pointer;box-shadow:0 0 25px red;transition:.3s;
+}
+.btn:hover{transform:scale(1.05);}
+.box{
+    background:rgba(255,0,0,0.15);margin:15px auto;padding:15px;border-radius:14px;
+    box-shadow:0 0 20px red;max-width:380px;text-align:left;
+}
+.hackbtn{
+    background:linear-gradient(45deg,#ff0000,#ff8800);
+    box-shadow:0 0 25px red,0 0 40px #800000;
+}
+/* Raios e partículas */
+.raio{
+    position:absolute;width:2px;height:120px;background:red;opacity:0.3;animation:flash 1s infinite alternate;
+}
+@keyframes flash{
+    0%{opacity:0.1;}50%{opacity:0.7;}100%{opacity:0.1;}
+}
+.particle{
+    position:absolute;width:4px;height:4px;border-radius:50%;opacity:0.6;
+    animation:move 5s linear infinite;
+    background:linear-gradient(to bottom,#ff0000,#800000);
+}
+@keyframes move{
+    0%{transform:translateY(0) translateX(0);}
+    100%{transform:translateY(-600px) translateX(200px);}
+}
+</style>
+<body>
+
+<!-- Fundo animado -->
+<div class="raio" style="top:20px; left:10%;"></div>
+<div class="raio" style="top:100px; left:50%;"></div>
+<div class="raio" style="top:150px; left:75%;"></div>
+<div class="raio" style="top:200px; left:30%;"></div>
+<div class="particle" style="top:600px; left:5%;"></div>
+<div class="particle" style="top:500px; left:25%;"></div>
+<div class="particle" style="top:550px; left:65%;"></div>
+<div class="particle" style="top:480px; left:50%;"></div>
+<div class="particle" style="top:520px; left:80%;"></div>
+<div class="particle" style="top:560px; left:35%;"></div>
+
+<!-- LOGIN -->
+<div class="section active" id="login">
+<div class="emoji-logo">🎯</div>
+<h1>SANTX SENSI <span class="emoji-aim">😈</span></h1>
+<p>AIM PRECISION</p>
+<input class="input" id="senha" type="password" placeholder="Digite a senha">
+<button class="btn" onclick="entrar()">ENTRAR</button>
+</div>
+
+<!-- ESTILO -->
+<div class="section" id="estilo">
+<h2>SEU ESTILO DE JOGO</h2>
+<button class="btn" onclick="next()">Rushador</button>
+<button class="btn" onclick="next()">Capador</button>
+<button class="btn" onclick="next()">Agressivo</button>
+<button class="btn" onclick="next()">Balanceado</button>
+</div>
+
+<!-- SENSIBILIDADE -->
+<div class="section" id="sens">
+<h2>QUER SUA SENSI ALTA, MÉDIA OU BAIXA?</h2>
+<button class="btn" onclick="setSensi('alta')">Alta 🔥</button>
+<button class="btn" onclick="setSensi('media')">Média ⚖️</button>
+<button class="btn" onclick="setSensi('baixa')">Baixa ❄️</button>
+</div>
+
+<!-- PREFERÊNCIA DE MIRA -->
+<div class="section" id="pref">
+<h2>PREFERÊNCIA DE MIRA</h2>
+<button class="btn" onclick="gerar()">Rápida ⚡</button>
+<button class="btn" onclick="gerar()">Controlada 🎯</button>
+<button class="btn" onclick="gerar()">Precisão EXTREMA 🔥</button>
+</div>
+
+<!-- RESULTADO -->
+<div class="section" id="res">
+<h2>SENSI SEMI-PERFEITA</h2>
+<div class="box" id="sensi"></div>
+<button class="btn hackbtn" onclick="iphone()">CONFIGURAÇÕES iOS ⚠️</button>
+<div class="box" id="ios" style="display:none"></div>
+<a class="btn" href="https://discord.gg/santxsensi" target="_blank">SUPORTE SANTX</a>
+<button class="btn" onclick="location.reload()">GERAR NOVA</button>
+</div>
+
+<script>
+let senha='SANTX10';
+let tipoSensi='media';
+function entrar(){let s=document.getElementById('senha').value;if(s===senha){login.classList.remove('active');estilo.classList.add('active')}else alert('Senha incorreta')}
+function next(){estilo.classList.remove('active');sens.classList.add('active')}
+function setSensi(tipo){tipoSensi=tipo;sens.classList.remove('active');pref.classList.add('active')}
+function r(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+// Free Fire sensi
+function gerar(){pref.classList.remove('active');res.classList.add('active');let base=tipoSensi==='alta'?130:tipoSensi==='media'?100:70;document.getElementById('sensi').innerHTML=`<b>FREE FIRE (0–200)</b><br>Geral: ${r(base,200)}<br>Red Dot: ${r(base,200)}<br>2x: ${r(base,200)}<br>4x: ${r(base,200)}<br>AWM: ${r(base,200)}<br><p><small>AIM PRECISION CALIBRADO</small></p>`;}
+
+// Configurações internas iOS
+function iphone(){
+document.getElementById("ios").style.display="block";
+let tolerancia = tipoSensi==='alta'?r(10,40):tipoSensi==='media'?r(40,70):r(70,100);
+let ciclos = tipoSensi==='alta'?r(7,10):tipoSensi==='media'?r(4,6):r(1,3);
+let roteiros = tipoSensi==='alta'?r(15,25):tipoSensi==='media'?r(8,14):r(1,7);
+let rastreamento = r(60,100);
+let espera = tipoSensi==='alta'?r(3,5):tipoSensi==='media'?r(2,4):r(1,2);
+let velocidade = tipoSensi==='alta'?r(8,12):tipoSensi==='media'?r(5,8):r(1,4);
+let cursor = tipoSensi==='alta'?r(80,120):tipoSensi==='media'?r(40,80):r(1,40);
+let modos = ["Individual","Sensi alta","Refinado","Sensi média","Preciso","Sensi baixa"];
+let modo = modos[r(0,modos.length-1)];
+document.getElementById("ios").innerHTML=`<b>CONFIGURAÇÕES iOS</b><br>Tolerância do movimento (barra): ${tolerancia}%<br>Ciclos: ${ciclos}<br>Roteiros: ${roteiros}<br>Sens. Rastreamento: ${rastreamento}<br>Teclas do mouse - Espera inicial: ${espera}/5<br>Teclas do mouse - Velocidade máxima: ${velocidade}/12<br>Cursor móvel: ${cursor}/120<br>Modo de seleção: ${modo}`;}
+</script>
+</body>
+</html>
